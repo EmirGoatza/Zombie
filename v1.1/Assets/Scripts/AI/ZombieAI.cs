@@ -1,0 +1,55 @@
+﻿
+using UnityEngine;
+using UnityEngine.AI;
+
+
+public class ZombieAI : MonoBehaviour{
+    public ZombieSpawner spawner;
+    public StateManager manager;
+    public Animator anim;
+
+    private NavMeshAgent agent;
+
+    public AttackState atk;
+
+    public float health;
+
+    private void Awake()
+    {
+        spawner = GameObject.Find("Spawn").GetComponent<ZombieSpawner>();
+        agent = GetComponent<NavMeshAgent>();
+       
+    }
+
+    public void Update() {
+        anim.SetFloat("speed",agent.speed);
+        /*if (manager.currentState == atk){
+            anim.SetBool("isAttacking",true);
+            agent.SetDestination(transform.position);
+            agent.speed = 0;
+        }
+            
+        else
+            anim.SetBool("isAttacking",false);*/
+    }
+
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
+
+        if (health <= 0){
+            DestroyEnemy();
+            Invoke(nameof(DecrementSpawn),2.5f);
+        } 
+    }
+    private void DestroyEnemy(){
+        manager.mort = true;
+        anim.SetBool("isDead",true);
+        agent.SetDestination(transform.position);
+        agent.speed = 0;
+    }
+    private void DecrementSpawn(){
+        spawner.nombreZombieActifs--;
+    }
+   
+}
