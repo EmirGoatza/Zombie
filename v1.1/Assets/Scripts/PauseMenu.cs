@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public class PauseMenu : MonoBehaviour
 {
     public GameObject ui;
-    //public GameObject a_desac;
+    public GameObject a_desac;
 
     void Start()
     {
@@ -24,14 +24,16 @@ public class PauseMenu : MonoBehaviour
 
         if(ui.activeSelf){
             Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
             Time.timeScale = 0f;
-            //a_desac.GetComponent<BRAAA>().enabled=false;
+            a_desac.GetComponent<BRAAA>().enabled=false;
         }
 
         else{
             Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
             Time.timeScale = 1f;
-            //a_desac.GetComponent<BRAAA>().enabled=true;
+            a_desac.GetComponent<BRAAA>().enabled=true;
         }
     }
 
@@ -45,6 +47,8 @@ public class PauseMenu : MonoBehaviour
     public void Quitter ()
     {
         Toggle();
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         Debug.Log("quitter");
         SceneManager.LoadScene("MainMenu");
     }
