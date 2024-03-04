@@ -18,6 +18,8 @@ public class HealthPlayer : MonoBehaviour
 
     void Update(){
         if(vie <= 0){
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
             SceneManager.LoadScene("MainMenu");
         }
     }
