@@ -10,7 +10,7 @@ public class IndicRecharge : MonoBehaviour
 
     void Update()
     {
-        if(Arme.GetComponent<BRAAA>().bulletsLeft == 0){
+        if(Arme.GetComponent<BRAAA>().bulletsLeft == 0 && !(Arme.GetComponent<BRAAA>().reloading)){
             rechargerText.text = "RECHARGER : R";
         }
         else{
