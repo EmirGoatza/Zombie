@@ -74,25 +74,43 @@ public class FootIKS : MonoBehaviour
         // Prediction 
         RaycastHit hit;
         if(Physics.Raycast(targetPrediction.position + Vector3.up * 3, Vector3.down, out hit, 6, whatIsGround)){
+            Debug.DrawRay(targetPrediction.position + Vector3.up * 3, Vector3.down, Color.green);
             targetPrediction.position = hit.point;
             footIKRotation = Quaternion.FromToRotation(Vector3.up, hit.normal) * targetPrediction.rotation;
         }
 
         if(Physics.Raycast(forwardPrediction.position + Vector3.up * 3, Vector3.down, out hit, 6, whatIsGround)){
+            Debug.DrawRay(forwardPrediction.position + Vector3.up * 3, Vector3.down * 6, Color.blue);
             forwardPrediction.position = hit.point;
             // footrota = Quaternion.LookRotation(forwardPrediction.forward, hit.normal);
         }
 
         if(Physics.Raycast(backwardPrediction.position + Vector3.up * 3, Vector3.down, out hit, 6, whatIsGround)){
+            Debug.DrawRay(backwardPrediction.position + Vector3.up * 3, Vector3.down * 6, Color.red);
             backwardPrediction.position = hit.point;
             // footrota = Quaternion.LookRotation(forwardPrediction.forward, hit.normal);
         }
 
         if(Physics.Raycast(restPrediction.position + Vector3.up * 3, Vector3.down, out hit, 6, whatIsGround)){
+            Debug.DrawRay(restPrediction.position + Vector3.up * 3, Vector3.down * 6, Color.green);
             restPrediction.position = hit.point;
             // footrota = Quaternion.LookRotation(forwardPrediction.forward, hit.normal);
         }
 
+
+        if (Input.GetKey(KeyCode.W)){
+            // Debug.Log("Avance");
+            avance = true;
+            recule = false;
+            lastActionTime = Time.time;
+        } 
+
+        else if (Input.GetKey(KeyCode.S)) {
+            // Debug.Log("Recule");
+            avance = false;
+            recule = true;
+            lastActionTime = Time.time;
+        }
 
         if (avance) {
             targetPrediction.position = forwardPrediction.position;
@@ -116,7 +134,7 @@ public class FootIKS : MonoBehaviour
         float distance = Vector3.Distance(target.transform.position, targetPrediction.position);
 
          // On fait bouger notre pied
-        if ((distance > distanceBetweenSteps && !otherFoot.IsMoving() && lerp >= 1) || (newRotation != currentRota && !otherFoot.IsMoving()) || reset)
+        if ((distance > distanceBetweenSteps && !otherFoot.IsMoving() && lerp >= 1) || (newRotation != currentRota  && !otherFoot.IsMoving() && lerp >= 1)) //|| reset)
         {
             lerp = 0;
             nextTargetPoint = targetPrediction.position;
@@ -146,19 +164,7 @@ public class FootIKS : MonoBehaviour
             recule = false;
         }
 
-        else if (oldPosition.z < nextTargetPoint.z){
-            // Debug.Log("Avance");
-            avance = true;
-            recule = false;
-            lastActionTime = Time.time;
-        } 
-
-        else {
-            // Debug.Log("Recule");
-            avance = false;
-            recule = true;
-            lastActionTime = Time.time;
-        }
+        
 
         if (body.InverseTransformPoint(hit.point).z == body.InverseTransformPoint(nextTargetPoint).z && !gauche && (body.InverseTransformPoint(hit.point).x != body.InverseTransformPoint(nextTargetPoint).x)){
             Debug.Log("Ralentis ma vitesse wsh Old" + oldPosition);
