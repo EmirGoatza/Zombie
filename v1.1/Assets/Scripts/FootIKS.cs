@@ -9,7 +9,7 @@ public class FootIKS : MonoBehaviour
     public Transform targetPrediction;
     public Transform restPrediction;
     public Transform forwardPrediction;
-    public Transform backwardPrediction;
+    public Transform backwardPrediction;    
     public Transform foot;
     public FootIKS otherFoot;
     float lerp;
@@ -22,7 +22,6 @@ public class FootIKS : MonoBehaviour
     
     [Header("Step Parameters")]
     [SerializeField] float speed = 1;
-    public AnimationCurve stepCurve;
     public float stepHeight = 0.5f;
     public float distanceBetweenSteps = 0.3f;
     float time;
@@ -65,7 +64,7 @@ public class FootIKS : MonoBehaviour
     void Update()
     {
         // on met à jour les positions des pieds
-        target.transform.position = targetPoint;
+        target.transform.position = targetPoint ;
 
 
         // on met à jours les rotation des pieds
@@ -95,6 +94,16 @@ public class FootIKS : MonoBehaviour
             Debug.DrawRay(restPrediction.position + Vector3.up * 3, Vector3.down * 6, Color.green);
             restPrediction.position = hit.point;
             // footrota = Quaternion.LookRotation(forwardPrediction.forward, hit.normal);
+        }
+
+
+        if (!Input.GetKey(KeyCode.W) && !Input.GetKey(KeyCode.S) && Input.GetKey(KeyCode.D)){
+            // targetPrediction.position = RightPrediction.position;
+        }
+
+        
+        if (!Input.GetKey(KeyCode.W) && !Input.GetKey(KeyCode.S) && Input.GetKey(KeyCode.A)){
+            // targetPrediction.position = LeftPrediction.position;
         }
 
 
@@ -134,7 +143,7 @@ public class FootIKS : MonoBehaviour
         float distance = Vector3.Distance(target.transform.position, targetPrediction.position);
 
          // On fait bouger notre pied
-        if ((distance > distanceBetweenSteps && !otherFoot.IsMoving() && lerp >= 1) || (newRotation != currentRota  && !otherFoot.IsMoving() && lerp >= 1)) //|| reset)
+        if ((distance > distanceBetweenSteps && !otherFoot.IsMoving() && lerp >= 1) || (newRotation != currentRota  && !otherFoot.IsMoving() && lerp >= 1) || (reset && lerp >= 1))
         {
             lerp = 0;
             nextTargetPoint = targetPrediction.position;
@@ -162,13 +171,6 @@ public class FootIKS : MonoBehaviour
             // Debug.Log("Statique"); 
             avance = false;
             recule = false;
-        }
-
-        
-
-        if (body.InverseTransformPoint(hit.point).z == body.InverseTransformPoint(nextTargetPoint).z && !gauche && (body.InverseTransformPoint(hit.point).x != body.InverseTransformPoint(nextTargetPoint).x)){
-            Debug.Log("Ralentis ma vitesse wsh Old" + oldPosition);
-            Debug.Log("Ralentis ma vitesse wsh next " + nextTargetPoint);
         }
     }
 

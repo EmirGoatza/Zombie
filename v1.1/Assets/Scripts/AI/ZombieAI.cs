@@ -38,6 +38,7 @@ public class ZombieAI : MonoBehaviour{
         health -= damage;
 
         if (health <= 0){
+            anim.enabled = false;
             DestroyEnemy();
             Invoke(nameof(DecrementSpawn),2.5f);
         } 

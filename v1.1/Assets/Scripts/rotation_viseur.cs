@@ -24,8 +24,6 @@ public class rotationtarget : MonoBehaviour
         if (target != null) {
 
             Vector3 direction = target.position - hautDuCorps.position;
-            Quaternion rotationToTarget = Quaternion.LookRotation(direction);
-            hautDuCorps.rotation = Quaternion.Slerp(hautDuCorps.rotation, rotationToTarget, vitesseRotation * 10f);
 
             float angle = Vector3.Dot(hautDuCorps.forward, transform.forward);
             float angle2 = Mathf.Acos(angle);
