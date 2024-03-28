@@ -18,7 +18,7 @@ public class RayCastWeapon : MonoBehaviour
 
 
     public int fireRate = 25;
-    public float accumulatedTime;
+    float accumulatedTime;
     public float bulletSpeed = 100.0f;
     public float bulletDrop = 0.0f;
     List<Bullet> bullets = new List<Bullet>();
@@ -32,6 +32,9 @@ public class RayCastWeapon : MonoBehaviour
     public ParticleSystem HitEffect;
     public ParticleSystem ZombieHitEffect;
     public TrailRenderer tracerEffect;
+    //public AudioSource audio; 
+    public GameObject audio;
+
 
     Ray ray;
     RaycastHit hitinfo;
@@ -42,7 +45,9 @@ public class RayCastWeapon : MonoBehaviour
         bullet.initVelo = velocity;
         bullet.time = 0.0f;
         bullet.tracer = Instantiate(tracerEffect, position, Quaternion.identity);
+        Instantiate(audio, position, Quaternion.identity);
         bullet.tracer.AddPosition(position);
+        
         return bullet;
     }
 
@@ -56,6 +61,7 @@ public class RayCastWeapon : MonoBehaviour
     public void StartFiring()
     {
         isFiring = true;
+
         accumulatedTime = 0.0f;
         FireBullet();
     }
@@ -107,6 +113,7 @@ public class RayCastWeapon : MonoBehaviour
             GameObject touche = hitinfo.collider.gameObject;
             if(touche.tag == "monstre"){
                 touche.GetComponent<ZombieAI>().TakeDamage(50);
+
                 ZombieHitEffect.Emit(1);
             }else{
                 HitEffect.Emit(1);
@@ -126,6 +133,7 @@ public class RayCastWeapon : MonoBehaviour
         Vector3 velocity = (RaycastDestination.position - RaycastOrigin.position).normalized * bulletSpeed; 
         var bullet = CreateBullet(RaycastOrigin.position, velocity);
         bullets.Add(bullet);
+        
     }
 
     public void StopFiring(){

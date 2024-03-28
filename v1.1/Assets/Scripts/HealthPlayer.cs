@@ -4,11 +4,17 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class HealthPlayer : MonoBehaviour
-{
+{   public AudioSource audio; 
+    public AudioSource audioMort;
+    
     public float vie;
     public float vie_max = 100;
     
     public void perdre_vie(float degat){
+
+        audio.Play();
+        Debug.Log("aie");
+
         vie -= degat;
     }
     
@@ -18,6 +24,7 @@ public class HealthPlayer : MonoBehaviour
 
     void Update(){
         if(vie <= 0){
+            audioMort.Play();
             SceneManager.LoadScene("MainMenu");
         }
     }

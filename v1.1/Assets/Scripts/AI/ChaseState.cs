@@ -7,6 +7,8 @@ public class ChaseState : State {
     public float chaseSpeed = 1.5f;
     public float loseTrackRange = 15;
     public float attackRange = 1.5f;
+    public AudioSource audio;
+    public bool isChasing = false ;
 
     public bool isInAttackRange;
     public bool hasLostTrackOfThePlayer;
@@ -21,6 +23,11 @@ public class ChaseState : State {
     public LayerMask whatIsPlayer;
 
     public override State RunCurrentState(){
+
+        if(isChasing == false) {
+            audio.Play();
+            isChasing = true;
+        }
         
         hasLostTrackOfThePlayer = !Physics.CheckSphere(transform.position,loseTrackRange,whatIsPlayer);
 
@@ -48,5 +55,6 @@ public class ChaseState : State {
 
     private void StopChasing(){
         navMeshAgent.SetDestination(transform.position);
+        isChasing = false;
     }
 }

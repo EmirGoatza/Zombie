@@ -7,6 +7,7 @@ public class ZombieAI : MonoBehaviour{
     public ZombieSpawner spawner;
     public StateManager manager;
     public Animator anim;
+    public GameObject audio;
 
     private NavMeshAgent agent;
 
@@ -36,12 +37,17 @@ public class ZombieAI : MonoBehaviour{
     public void TakeDamage(int damage)
     {
         health -= damage;
+       
 
         if (health <= 0){
             anim.enabled = false;
+
             DestroyEnemy();
             Invoke(nameof(DecrementSpawn),2.5f);
         } 
+        else{
+                 Instantiate(audio,transform.position,Quaternion.identity);
+        }
     }
     private void DestroyEnemy(){
         manager.mort = true;
