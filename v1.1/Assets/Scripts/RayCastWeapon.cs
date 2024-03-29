@@ -36,7 +36,7 @@ public class RayCastWeapon : MonoBehaviour
     public ParticleSystem HitEffect;
     public ParticleSystem ZombieHitEffect;
     public TrailRenderer tracerEffect;
-    //public AudioSource audio; 
+    public AudioSource audioReload; 
     public new GameObject audio;
     Ray ray;
     RaycastHit hitinfo;
@@ -149,6 +149,7 @@ public class RayCastWeapon : MonoBehaviour
     private void Reload()
     {
         reloading = true;
+        audioReload.Play();
         Invoke("ReloadFinished", reloadTime);
     }
     private void ReloadFinished()
