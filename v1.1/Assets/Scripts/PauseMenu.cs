@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public class PauseMenu : MonoBehaviour
 {
     public GameObject ui;
-    public GameObject a_desac;
+    public WeaponControl weapon_controller;
 
     void Start()
     {
@@ -26,14 +26,14 @@ public class PauseMenu : MonoBehaviour
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             Time.timeScale = 0f;
-            a_desac.GetComponent<BRAAA>().enabled=false;
+            weapon_controller.weapon.reloading=true;
         }
 
         else{
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
             Time.timeScale = 1f;
-            a_desac.GetComponent<BRAAA>().enabled=true;
+            weapon_controller.weapon.reloading=false;
         }
     }
 

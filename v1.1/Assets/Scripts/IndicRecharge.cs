@@ -5,12 +5,12 @@ using TMPro;
 
 public class IndicRecharge : MonoBehaviour
 {   
-    public GameObject Arme;
+    public WeaponControl weapon_controller;
     public TextMeshProUGUI rechargerText;
 
     void Update()
     {
-        if(Arme.GetComponent<BRAAA>().bulletsLeft == 0 && !(Arme.GetComponent<BRAAA>().reloading)){
+        if(weapon_controller.weapon.bulletsLeft == 0 && !(weapon_controller.weapon.reloading)){
             rechargerText.text = "RECHARGER : R";
         }
         else{

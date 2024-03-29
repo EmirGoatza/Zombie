@@ -40,6 +40,9 @@ public class WeaponControl : MonoBehaviour
         if(Input.GetMouseButtonUp(0)){
             weapon.StopFiring();
         }
+        if (Input.GetKeyDown(KeyCode.R) || (Input.GetKeyDown(KeyCode.Mouse0) && weapon.bulletsLeft == 0)){
+            weapon.TryReload();
+        } 
 
             
     }

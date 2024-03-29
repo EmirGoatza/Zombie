@@ -7,7 +7,7 @@ public class MunitionsATH : MonoBehaviour
 {   
     int nbMunActuel;
     int tailleChargeur;
-    public GameObject Arme;
+    public WeaponControl weapon_controller;
     public TextMeshProUGUI munText;
     public GameObject Player;
     float vie_actuelle;
@@ -16,8 +16,8 @@ public class MunitionsATH : MonoBehaviour
 
     void Update()
     {   
-        nbMunActuel = Arme.GetComponent<BRAAA>().bulletsLeft;
-        tailleChargeur = Arme.GetComponent<BRAAA>().magazineSize;
+        nbMunActuel = weapon_controller.weapon.bulletsLeft;
+        tailleChargeur = weapon_controller.weapon.magazineSize;
         munText.text = nbMunActuel + " / " + tailleChargeur;
         vie_actuelle = Player.GetComponent<HealthPlayer>().vie;
         vie_max = Player.GetComponent<HealthPlayer>().vie_max;

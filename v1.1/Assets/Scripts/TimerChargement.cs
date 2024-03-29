@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class TimerChargement : MonoBehaviour
 {
-    public GameObject arme;
+    public WeaponControl weapon_controller;
     public Image remplissage;
     public GameObject Ext;
     public GameObject Int;
@@ -13,14 +13,14 @@ public class TimerChargement : MonoBehaviour
 
     void Start ()
     {
-        temps_reload=arme.GetComponent<BRAAA>().reloadTime;
+        temps_reload=weapon_controller.weapon.reloadTime;
         temps_ajout= (1/temps_reload)/50;
         remplissage.fillAmount=0;
     }
 
     void FixedUpdate()
     {   
-        if(arme.GetComponent<BRAAA>().reloading){
+        if(weapon_controller.weapon.reloading){
             Mid.SetActive(true);
             Ext.SetActive(true);
             Int.SetActive(true);

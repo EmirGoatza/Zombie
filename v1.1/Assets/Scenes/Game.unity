@@ -1744,6 +1744,10 @@ MonoBehaviour:
   bulletSpeed: 100
   bulletDrop: 0
   maxliftime: 3
+  bulletsLeft: 0
+  magazineSize: 30
+  reloading: 0
+  reloadTime: 1.5
   isFiring: 0
   MuzzleFlash: {fileID: 443749518}
   RaycastOrigin: {fileID: 1003167745}
@@ -4496,7 +4500,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9103be7eefea6044aaa630652786e31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  arme: {fileID: 0}
+  weapon_controller: {fileID: 255228779}
   remplissage: {fileID: 1044046859}
   Ext: {fileID: 1311908514}
   Int: {fileID: 740359830}
@@ -10461,6 +10465,10 @@ MonoBehaviour:
   bulletSpeed: 100
   bulletDrop: 5
   maxliftime: 3
+  bulletsLeft: 0
+  magazineSize: 30
+  reloading: 0
+  reloadTime: 1.5
   isFiring: 0
   MuzzleFlash: {fileID: 757033621}
   RaycastOrigin: {fileID: 100702252}
@@ -12825,7 +12833,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ui: {fileID: 1038707859}
-  a_desac: {fileID: 0}
+  weapon_controller: {fileID: 255228779}
 --- !u!4 &1160064898
 Transform:
   m_ObjectHideFlags: 0
@@ -19166,9 +19174,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9cbd91ba59b55741bfae4245a73cf78, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Arme: {fileID: 0}
+  weapon_controller: {fileID: 255228779}
   munText: {fileID: 1823304569}
-  Player: {fileID: 1690037377}
+  Player: {fileID: 255228770}
   barre: {fileID: 1331670795}
 --- !u!114 &1823304569
 MonoBehaviour:
@@ -21322,7 +21330,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 629956694975ffc4e93cd08683326aac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Arme: {fileID: 0}
+  weapon_controller: {fileID: 255228779}
   rechargerText: {fileID: 1992464682}
 --- !u!114 &1992464682
 MonoBehaviour:

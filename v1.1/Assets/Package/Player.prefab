@@ -2841,6 +2841,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84f23641918ebde45ab20cce7091b8a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  audio: {fileID: 0}
+  audioMort: {fileID: 0}
   vie: 200
   vie_max: 200
 --- !u!1 &1609099489535445519
@@ -2854,7 +2856,6 @@ GameObject:
   - component: {fileID: 2098532124401701045}
   - component: {fileID: 1609099489535445517}
   - component: {fileID: 1609099489535445516}
-  - component: {fileID: 7590958812446418659}
   m_Layer: 0
   m_Name: M1A1
   m_TagString: Untagged
@@ -2957,41 +2958,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &7590958812446418659
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1609099489535445519}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e4c2535949ce1114294fd6085233bd5f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Player: {fileID: 1519279769468413384}
-  damage: 75
-  timeBetweenShooting: 0.5
-  spread: 0.02
-  range: 50
-  reloadTime: 3
-  timeBetweenShots: 0
-  magazineSize: 6
-  bulletsPerTap: 1
-  allowButtonHold: 0
-  bulletsLeft: 0
-  bulletsShot: 0
-  shooting: 0
-  readyToShoot: 0
-  reloading: 0
-  fpsCam: {fileID: 0}
-  attackPoint: {fileID: 7770138992384469519}
-  manager: {fileID: 0}
-  muzzleFlash: {fileID: 100000, guid: f06e78284f831ae469c74624ab5d513b, type: 3}
-  bulletHoleGraphic: {fileID: 1247311384876784, guid: 4adffb0018aeda44e9263f901167af1f, type: 3}
-  camShakeMagnitude: 0
-  camShakeDuration: 0
-  text: {fileID: 0}
 --- !u!1 &1853986680503066082
 GameObject:
   m_ObjectHideFlags: 0

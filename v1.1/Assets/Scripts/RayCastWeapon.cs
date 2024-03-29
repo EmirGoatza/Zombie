@@ -23,6 +23,10 @@ public class RayCastWeapon : MonoBehaviour
     public float bulletDrop = 0.0f;
     List<Bullet> bullets = new List<Bullet>();
     public float maxliftime = 3.0f; 
+    public int bulletsLeft= 0;
+    public int magazineSize = 30;
+    public bool reloading = false;
+    public float reloadTime = 1.5f;
 
 
     public bool isFiring = false;
@@ -34,10 +38,10 @@ public class RayCastWeapon : MonoBehaviour
     public TrailRenderer tracerEffect;
     //public AudioSource audio; 
     public GameObject audio;
-
-
     Ray ray;
     RaycastHit hitinfo;
+
+
 
     Bullet CreateBullet(Vector3 position, Vector3 velocity){
         Bullet bullet = new Bullet();
@@ -60,21 +64,18 @@ public class RayCastWeapon : MonoBehaviour
 
     public void StartFiring()
     {
-        isFiring = true;
-
-        accumulatedTime = 0.0f;
-        FireBullet();
+            isFiring = true;
+            accumulatedTime = 0.0f;
+            FireBullet();
     }
 
     public void UpdateFiring(float deltaTime){
         accumulatedTime += deltaTime;
         float fireInterval = 1.0f/fireRate;
         while(accumulatedTime >= 0){
-            FireBullet();
-            accumulatedTime -= fireInterval;
+                FireBullet();
+                accumulatedTime -= fireInterval;
         }
-
-
     }
 
     public void UpdateBullet(float deltaTime){
@@ -126,17 +127,34 @@ public class RayCastWeapon : MonoBehaviour
         }
     }
 
-
     private void FireBullet()
     {
-        MuzzleFlash.Emit(1);
-        Vector3 velocity = (RaycastDestination.position - RaycastOrigin.position).normalized * bulletSpeed; 
-        var bullet = CreateBullet(RaycastOrigin.position, velocity);
-        bullets.Add(bullet);
-        
+        if (!reloading && bulletsLeft > 0){
+            MuzzleFlash.Emit(1);
+            Vector3 velocity = (RaycastDestination.position - RaycastOrigin.position).normalized * bulletSpeed; 
+            var bullet = CreateBullet(RaycastOrigin.position, velocity);
+            bullets.Add(bullet);
+            bulletsLeft--;
+        }
     }
 
     public void StopFiring(){
         isFiring = false;
     }
+
+    public void TryReload(){
+        if (bulletsLeft < magazineSize && !reloading) Reload();
+    }
+    
+    private void Reload()
+    {
+        reloading = true;
+        Invoke("ReloadFinished", reloadTime);
+    }
+    private void ReloadFinished()
+    {
+        bulletsLeft = magazineSize;
+        reloading = false;
+    }
+
 }
