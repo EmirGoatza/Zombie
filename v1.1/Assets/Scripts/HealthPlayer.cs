@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class HealthPlayer : MonoBehaviour
-{   public AudioSource audio; 
+{   public new AudioSource audio; 
     public AudioSource audioMort;
     
     public float vie;

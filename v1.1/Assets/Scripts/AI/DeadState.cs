@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class DeadState : State
 {   public float timer = 1;
-    public AudioSource audio;
+    public new AudioSource audio;
     public bool nsj = false;
     
     private float time;

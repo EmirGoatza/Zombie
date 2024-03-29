@@ -22,7 +22,7 @@ public class RayCastWeapon : MonoBehaviour
     public float bulletSpeed = 100.0f;
     public float bulletDrop = 0.0f;
     List<Bullet> bullets = new List<Bullet>();
-    public float maxliftime = 3.0f; 
+    public float maxliftime = 10.0f; 
     public int bulletsLeft= 0;
     public int magazineSize = 30;
     public bool reloading = false;
@@ -37,7 +37,7 @@ public class RayCastWeapon : MonoBehaviour
     public ParticleSystem ZombieHitEffect;
     public TrailRenderer tracerEffect;
     //public AudioSource audio; 
-    public GameObject audio;
+    public new GameObject audio;
     Ray ray;
     RaycastHit hitinfo;
 

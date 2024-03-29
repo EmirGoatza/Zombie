@@ -7,7 +7,7 @@ public class ZombieAI : MonoBehaviour{
     public ZombieSpawner spawner;
     public StateManager manager;
     public Animator anim;
-    public GameObject audio;
+    public new GameObject audio;
 
     private NavMeshAgent agent;
 

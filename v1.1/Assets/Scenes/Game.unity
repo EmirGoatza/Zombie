@@ -2543,7 +2543,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   anim: {fileID: 2125227256}
-  weapon: {fileID: 1007819674}
+  weapon: {fileID: 1928816173}
 --- !u!114 &255228780 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8743973262419747090, guid: 825c68310cb76fb4dbbaabcf50c4a3f3, type: 3}
@@ -3212,9 +3212,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1519279769468413384, guid: 825c68310cb76fb4dbbaabcf50c4a3f3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 255228788}
-    - targetCorrespondingSourceObject: {fileID: 2472329874407183027, guid: 825c68310cb76fb4dbbaabcf50c4a3f3, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 1609099489535445519, guid: 825c68310cb76fb4dbbaabcf50c4a3f3, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1007819674}
+      addedObject: {fileID: 1928816173}
   m_SourcePrefab: {fileID: 100100000, guid: 825c68310cb76fb4dbbaabcf50c4a3f3, type: 3}
 --- !u!4 &293276156 stripped
 Transform:
@@ -10444,39 +10444,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 153579377}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1007819672 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2472329874407183027, guid: 825c68310cb76fb4dbbaabcf50c4a3f3, type: 3}
-  m_PrefabInstance: {fileID: 286869272}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1007819674
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1007819672}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a33bad026b31a2f418af99a7b29c5417, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  fireRate: 10
-  bulletSpeed: 100
-  bulletDrop: 5
-  maxliftime: 3
-  bulletsLeft: 0
-  magazineSize: 30
-  reloading: 0
-  reloadTime: 1.5
-  isFiring: 0
-  MuzzleFlash: {fileID: 757033621}
-  RaycastOrigin: {fileID: 100702252}
-  RaycastDestination: {fileID: 1188944417}
-  HitEffect: {fileID: 2156500356583849321}
-  ZombieHitEffect: {fileID: 7519989115467033427}
-  tracerEffect: {fileID: 9121805793635380050, guid: 1f142b5eedbe58140a6ffb24e6a57c0b, type: 3}
-  audio: {fileID: 7518628632092971287, guid: 6db5fde7999debf48865bdcfa4877536, type: 3}
 --- !u!1001 &1019293366
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20497,6 +20464,39 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4732103732585976, guid: 5f12d3436f23d6e4a8e79bba8ca88303, type: 3}
   m_PrefabInstance: {fileID: 1152077453}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1928816172 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1609099489535445519, guid: 825c68310cb76fb4dbbaabcf50c4a3f3, type: 3}
+  m_PrefabInstance: {fileID: 286869272}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1928816173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1928816172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a33bad026b31a2f418af99a7b29c5417, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  fireRate: 10
+  bulletSpeed: 100
+  bulletDrop: 5
+  maxliftime: 10
+  bulletsLeft: 0
+  magazineSize: 30
+  reloading: 0
+  reloadTime: 1.5
+  isFiring: 0
+  MuzzleFlash: {fileID: 757033621}
+  RaycastOrigin: {fileID: 100702252}
+  RaycastDestination: {fileID: 1188944417}
+  HitEffect: {fileID: 2156500356583849321}
+  ZombieHitEffect: {fileID: 7519989115467033427}
+  tracerEffect: {fileID: 9121805793635380050, guid: 1f142b5eedbe58140a6ffb24e6a57c0b, type: 3}
+  audio: {fileID: 7518628632092971287, guid: 6db5fde7999debf48865bdcfa4877536, type: 3}
 --- !u!1 &1929667776
 GameObject:
   m_ObjectHideFlags: 0

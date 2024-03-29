@@ -7,7 +7,7 @@ public class ChaseState : State {
     public float chaseSpeed = 1.5f;
     public float loseTrackRange = 15;
     public float attackRange = 1.5f;
-    public AudioSource audio;
+    public new AudioSource audio;
     public bool isChasing = false ;
 
     public bool isInAttackRange;
