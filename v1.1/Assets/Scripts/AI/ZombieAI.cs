@@ -7,7 +7,7 @@ public class ZombieAI : MonoBehaviour{
     public ZombieSpawner spawner;
     public StateManager manager;
     public Animator anim;
-    public new GameObject audio;
+    public ArgentGestion joueur;
 
     private NavMeshAgent agent;
 
@@ -15,10 +15,14 @@ public class ZombieAI : MonoBehaviour{
 
     public float health;
 
+    private bool est_mort;
+
     private void Awake()
     {
         spawner = GameObject.Find("Spawn").GetComponent<ZombieSpawner>();
         agent = GetComponent<NavMeshAgent>();
+        joueur = GameObject.Find("Player").GetComponent<ArgentGestion>();
+        est_mort = false;
        
     }
 
@@ -37,17 +41,15 @@ public class ZombieAI : MonoBehaviour{
     public void TakeDamage(int damage)
     {
         health -= damage;
-       
-
-        if (health <= 0){
-            anim.enabled = false;
-
+        
+        if (health <= 0 && !est_mort){
+            est_mort = true;
             DestroyEnemy();
+            joueur.argent += 100;
+            joueur.score_final += 100;
+            Debug.Log("Joueur argent"+joueur.argent);
             Invoke(nameof(DecrementSpawn),2.5f);
         } 
-        else{
-                 Instantiate(audio,transform.position,Quaternion.identity);
-        }
     }
     private void DestroyEnemy(){
         manager.mort = true;
