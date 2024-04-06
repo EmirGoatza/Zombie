@@ -15,6 +15,7 @@ public class Arme_au_sol : MonoBehaviour
     void Start()
     {
         joueur = GameObject.Find("Player");
+        activer_Revolver();
         distance_arme = 2f;
 
         //find_gameObject_weapon_start();
