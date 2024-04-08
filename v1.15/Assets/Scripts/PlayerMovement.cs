@@ -34,6 +34,7 @@ public class PlayerMovement: MonoBehaviour
     Vector3 moveDirection;
 
     Rigidbody rb;
+    private Animator anim;
 
     private void Start()
     {
@@ -41,6 +42,7 @@ public class PlayerMovement: MonoBehaviour
         rb.freezeRotation = true;
 
         readyToJump = true;
+        anim = GetComponentInChildren<Animator>();
     }
 
     private void Update()
@@ -83,6 +85,8 @@ public class PlayerMovement: MonoBehaviour
     {
         // calculate movement direction
         moveDirection = (orientation.forward * verticalInput + orientation.right * horizontalInput);
+        if (moveDirection.magnitude > 0) anim.SetBool("isMoving", true);
+        else anim.SetBool("isMoving", false);
 
         // on ground
         if(grounded)
