@@ -113,15 +113,21 @@ public class RayCastWeapon : MonoBehaviour
             
             GameObject touche = hitinfo.collider.gameObject;
             if(touche.tag == "monstre"){
-                touche.GetComponent<ZombieAI>().TakeDamage(damage);
-
+                if(hitinfo.collider is SphereCollider){
+                    touche.GetComponent<ZombieAI>().TakeDamage(damage * 2);
+                }else{
+                    touche.GetComponent<ZombieAI>().TakeDamage(damage);
+                }
+                    
                 ZombieHitEffect.Emit(1);
-            }else if(touche.tag != "colliderbox"){
+            }
+            else if(touche.tag != "colliderbox"){
                 HitEffect.Emit(1);
                 bullet.tracer.transform.position = hitinfo.point;
                 bullet.time = maxliftime;
             }
 
+            DestroyBullets();
 
         }else{
             bullet.tracer.transform.position = stop;
