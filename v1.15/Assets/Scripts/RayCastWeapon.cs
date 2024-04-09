@@ -116,12 +116,13 @@ public class RayCastWeapon : MonoBehaviour
                 touche.GetComponent<ZombieAI>().TakeDamage(damage);
 
                 ZombieHitEffect.Emit(1);
-            }else{
+            }else if(touche.tag != "colliderbox"){
                 HitEffect.Emit(1);
+                bullet.tracer.transform.position = hitinfo.point;
+                bullet.time = maxliftime;
             }
 
-            bullet.tracer.transform.position = hitinfo.point;
-            bullet.time = maxliftime;
+
         }else{
             bullet.tracer.transform.position = stop;
         }
