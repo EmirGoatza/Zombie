@@ -20465,6 +20465,7 @@ GameObject:
   - component: {fileID: 5054807891019632934}
   - component: {fileID: 274501194247380093}
   - component: {fileID: 5304345953721676478}
+  - component: {fileID: 3456700644589677368}
   m_Layer: 0
   m_Name: M1A1
   m_TagString: Untagged
@@ -20580,7 +20581,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a33bad026b31a2f418af99a7b29c5417, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 50
+  damage: 20
   fireRate: 10
   bulletSpeed: 100
   bulletDrop: 5
@@ -20695,6 +20696,27 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!65 &3456700644589677368
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4233248612025169827}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.27800208, y: 0.3674085, z: 1.0388}
+  m_Center: {x: 0.015304506, y: 0.014691174, z: 0.01939997}
 --- !u!1 &4357219022090200676
 GameObject:
   m_ObjectHideFlags: 0

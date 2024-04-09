@@ -38,6 +38,7 @@ public class RayCastWeapon : MonoBehaviour
     public TrailRenderer tracerEffect;
     public AudioSource audioReload; 
     public new GameObject audio;
+    bool onCoolDown = false;
     Ray ray;
     RaycastHit hitinfo;
 
@@ -64,15 +65,17 @@ public class RayCastWeapon : MonoBehaviour
 
     public void StartFiring()
     {
+        if(!onCoolDown){
             isFiring = true;
             accumulatedTime = 0.0f;
             FireBullet();
+        }
     }
 
     public void UpdateFiring(float deltaTime){
         accumulatedTime += deltaTime;
         float fireInterval = 1.0f/fireRate;
-        while(accumulatedTime >= fireInterval){
+        if(accumulatedTime >= fireInterval){
                 FireBullet();
                 accumulatedTime -= fireInterval;
         }
@@ -80,15 +83,17 @@ public class RayCastWeapon : MonoBehaviour
 
     public void UpdateBullet(float deltaTime){
         SimulateBullets(deltaTime);
-        DestroyBullets();
+        //DestroyBullets();
     }
 
     void SimulateBullets(float deltaTime){
         bullets.ForEach(bullet => {
-            Vector3 p0 = GetPos(bullet);
-            bullet.time += deltaTime;
-            Vector3 p1 = GetPos(bullet);
-            RaycastSegement(p0,p1,bullet);
+            if(bullet != null){
+                Vector3 p0 = GetPos(bullet);
+                bullet.time += deltaTime;
+                Vector3 p1 = GetPos(bullet);
+                RaycastSegement(p0,p1,bullet);
+            }
         }); 
     }
 
@@ -126,9 +131,6 @@ public class RayCastWeapon : MonoBehaviour
                 bullet.tracer.transform.position = hitinfo.point;
                 bullet.time = maxliftime;
             }
-
-            DestroyBullets();
-
         }else{
             bullet.tracer.transform.position = stop;
         }
@@ -142,13 +144,18 @@ public class RayCastWeapon : MonoBehaviour
             var bullet = CreateBullet(RaycastOrigin.position, velocity);
             bullets.Add(bullet);
             bulletsLeft--;
+            onCoolDown = true;
         }
+        Invoke(nameof(put_cd), 1/fireRate);
     }
 
     public void StopFiring(){
         isFiring = false;
     }
 
+    public void put_cd(){
+        onCoolDown = false;
+    }
     public void TryReload(){
         if (bulletsLeft < magazineSize && !reloading) Reload();
     }

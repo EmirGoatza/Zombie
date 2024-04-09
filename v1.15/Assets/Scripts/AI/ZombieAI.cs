@@ -107,6 +107,11 @@ public class ZombieAI : MonoBehaviour{
     }
 
     private void Wander(){
+        if(Physics.CheckSphere(transform.position,playerDetectionRange,whatIsPlayer)){
+            ResetIdle();
+            currentState = State.ChaseState;
+            return;
+        }
         if (!wanderPointSet) SearchWanderPoint();
         
         navMeshAgent.speed = wanderSpeed;
@@ -126,7 +131,7 @@ public class ZombieAI : MonoBehaviour{
     private void Chase(){
         navMeshAgent.speed = chaseSpeed;
         
-        float distanceToPlayer = (transform.position - player.position).magnitude;
+        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
         navMeshAgent.SetDestination(player.position);
         
         if(distanceToPlayer > chaseRange){    
