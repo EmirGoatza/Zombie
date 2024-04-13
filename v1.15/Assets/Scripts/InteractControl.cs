@@ -9,7 +9,8 @@ public class InteractControl : MonoBehaviour
     public Animator anim;
 
     public RayCastWeapon weapon;
-
+    public bool aimingBuff = false;
+    public Buff buffComponent;
     int isAimingParam = Animator.StringToHash("isAiming");
 
 
@@ -37,18 +38,19 @@ public class InteractControl : MonoBehaviour
     }
 
     private void verif_interaction(){
-        if (Input.GetKeyDown(interactionKey)){
-            Vector3 rayOrigin = Camera.main.transform.position;
-            Vector3 rayDirection = Camera.main.transform.forward;
-            RaycastHit hitinfo;
-            
-            if (Physics.Raycast(rayOrigin, rayDirection, out hitinfo, interactionDistance, bufflayer)){
-                GameObject touche = hitinfo.collider.gameObject;
-                Buff buffComponent = touche.GetComponent<Buff>();
-                if(buffComponent != null){
-                    buffComponent.Interact();
-                }
+        Vector3 rayOrigin = Camera.main.transform.position;
+        Vector3 rayDirection = Camera.main.transform.forward;
+        RaycastHit hitinfo;
+        
+        if (Physics.Raycast(rayOrigin, rayDirection, out hitinfo, interactionDistance, bufflayer)){
+            GameObject touche = hitinfo.collider.gameObject;
+            buffComponent = touche.GetComponent<Buff>();
+            aimingBuff = true;
+            if(buffComponent != null && Input.GetKeyDown(interactionKey)){
+                buffComponent.Interact();
             }
+        }else{
+            aimingBuff = false;
         }
     }
 }

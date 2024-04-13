@@ -10,6 +10,7 @@ public class RessourcePlayer : MonoBehaviour
     public AudioSource sonBuff;
     public AudioSource sonDebuff;
     public AudioSource sonMort;
+    public AudioSource sonMoney;
     ActiveWeapon wp;
     
     public float vie;
@@ -59,6 +60,7 @@ public class RessourcePlayer : MonoBehaviour
     }
 
     public void perdre_argent(int n){
+        sonMoney.Play();
         argent -= n;
     }
 
