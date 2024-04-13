@@ -16,7 +16,8 @@ public class Buff : MonoBehaviour
         Heal,
         Speed,
         Revolver,
-        M1
+        M1,
+        PM
     }
 
     public void heal_player(){
@@ -36,6 +37,10 @@ public class Buff : MonoBehaviour
         player.gagner_M1();
     }
 
+    public void PM_player(){
+        player.gagner_PM();
+    }
+
     public void Interact(){
         Debug.Log("interact");
         if(player.argent >= prix){
@@ -52,7 +57,9 @@ public class Buff : MonoBehaviour
             if(buff == BuffType.M1){
                 M1_player();
             }
+            if(buff == BuffType.PM){
+                PM_player();
+            }
         }
-
     }
 }

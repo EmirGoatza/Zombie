@@ -17,6 +17,7 @@ public class RessourcePlayer : MonoBehaviour
 
     public RayCastWeapon Revolver;
     public RayCastWeapon M1;
+    public RayCastWeapon PM;
 
     float time = 0;
     public float cd_argent_passif = 5f;
@@ -33,6 +34,10 @@ public class RessourcePlayer : MonoBehaviour
         wp.EquipWeapon(newWp);
     }
 
+    public void gagner_PM(){
+        RayCastWeapon newWp = Instantiate(PM);
+        wp.EquipWeapon(newWp);
+    }
 
     public void gagner_argent(int n){
         argent += n;
