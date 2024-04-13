@@ -9,7 +9,6 @@ using UnityEngine;
 public class RayCastWeapon : MonoBehaviour
 {
     class Bullet{
-        public float time;
         public Vector3 initPos;
         public Vector3 initVelo;
         public TrailRenderer tracer;
@@ -17,10 +16,8 @@ public class RayCastWeapon : MonoBehaviour
 
     public int damage = 50;
     public float fireRate = 25.0f;
-    float accumulatedTime;
     public float bulletSpeed = 100.0f;
     public float bulletDrop = 0.0f;
-    List<Bullet> bullets = new List<Bullet>();
     public float maxliftime = 10.0f; 
     public int bulletsLeft= 0;
     public int magazineSize = 30;
@@ -42,13 +39,18 @@ public class RayCastWeapon : MonoBehaviour
     Ray ray;
     RaycastHit hitinfo;
 
+    public int cout_rechargement = 200;
 
+    RessourcePlayer argent_player;
+
+    void Start(){
+        argent_player = GameObject.Find("Player").GetComponent<RessourcePlayer>();
+    }
 
     Bullet CreateBullet(Vector3 position, Vector3 velocity){
         Bullet bullet = new Bullet();
         bullet.initPos = position;
         bullet.initVelo = velocity;
-        bullet.time = 0.0f;
         bullet.tracer = Instantiate(tracerEffect, position, Quaternion.identity);
         Instantiate(audio, position, Quaternion.identity);
         bullet.tracer.AddPosition(position);
@@ -56,61 +58,23 @@ public class RayCastWeapon : MonoBehaviour
         return bullet;
     }
 
-    Vector3 GetPos(Bullet bullet){
-        Vector3 gravity = Vector3.down * bulletDrop;
-        return bullet.initPos + bullet.initVelo * bullet.time + 0.5f * gravity * bullet.time * bullet.time;
-    }
-
-
-
     public void StartFiring()
     {
         if(!onCoolDown){
-            isFiring = true;
-            accumulatedTime = 0.0f;
+            onCoolDown = true;
             FireBullet();
         }
-    }
-
-    public void UpdateFiring(float deltaTime){
-        accumulatedTime += deltaTime;
-        float fireInterval = 1.0f/fireRate;
-        if(accumulatedTime >= fireInterval){
-                FireBullet();
-                accumulatedTime -= fireInterval;
-        }
-    }
-
-    public void UpdateBullet(float deltaTime){
-        SimulateBullets(deltaTime);
-        //DestroyBullets();
-    }
-
-    void SimulateBullets(float deltaTime){
-        bullets.ForEach(bullet => {
-            if(bullet != null){
-                Vector3 p0 = GetPos(bullet);
-                bullet.time += deltaTime;
-                Vector3 p1 = GetPos(bullet);
-                RaycastSegement(p0,p1,bullet);
-            }
-        }); 
-    }
-
-    void DestroyBullets(){
-        bullets.RemoveAll(bullet => bullet.time > maxliftime);
     }
 
 
     void RaycastSegement(Vector3 start, Vector3 stop, Bullet bullet){
         Vector3 direction = stop - start;
-        float distance = direction.magnitude;
+        float distance = direction.magnitude + 100f;
         ray.origin = start;
         ray.direction = direction;
         
-        
         if (Physics.Raycast(ray, out hitinfo, distance)){
-            //Debug.DrawLine(ray.origin, hitinfo.point, Color.red, 1.0f);
+            Debug.DrawLine(ray.origin, hitinfo.point, Color.red, 1.0f);
             HitEffect.transform.position = hitinfo.point;
             HitEffect.transform.forward = hitinfo.normal;
             ZombieHitEffect.transform.position = hitinfo.point;
@@ -128,9 +92,8 @@ public class RayCastWeapon : MonoBehaviour
             }
             else if(touche.tag != "colliderbox"){
                 HitEffect.Emit(1);
-                bullet.tracer.transform.position = hitinfo.point;
-                bullet.time = maxliftime;
             }
+                bullet.tracer.transform.position = hitinfo.point;
         }else{
             bullet.tracer.transform.position = stop;
         }
@@ -138,13 +101,13 @@ public class RayCastWeapon : MonoBehaviour
 
     private void FireBullet()
     {
+        onCoolDown = true;
         if (!reloading && bulletsLeft > 0){
             MuzzleFlash.Emit(1);
             Vector3 velocity = (RaycastDestination.position - RaycastOrigin.position).normalized * bulletSpeed; 
             var bullet = CreateBullet(RaycastOrigin.position, velocity);
-            bullets.Add(bullet);
+            RaycastSegement(bullet.initPos, RaycastDestination.position, bullet);
             bulletsLeft--;
-            onCoolDown = true;
         }
         Invoke(nameof(put_cd), 1/fireRate);
     }
@@ -157,11 +120,12 @@ public class RayCastWeapon : MonoBehaviour
         onCoolDown = false;
     }
     public void TryReload(){
-        if (bulletsLeft < magazineSize && !reloading) Reload();
+        if (bulletsLeft < magazineSize && !reloading && argent_player.argent >= cout_rechargement) Reload();
     }
     
     private void Reload()
     {
+        argent_player.perdre_argent(cout_rechargement);
         reloading = true;
         audioReload.Play();
         Invoke("ReloadFinished", reloadTime);

@@ -33,13 +33,9 @@ public class ActiveWeapon : MonoBehaviour
     void Update()
     {
         if(weapon){
-            if(Input.GetMouseButtonDown(0)){
+            if(Input.GetMouseButton(0)){
                 weapon.StartFiring();
             }
-            if(weapon.isFiring){
-                weapon.UpdateFiring(Time.deltaTime);
-            }
-            weapon.UpdateBullet(Time.deltaTime);
             if(Input.GetMouseButtonUp(0)){
                 weapon.StopFiring();
             }

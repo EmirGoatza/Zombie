@@ -1513,10 +1513,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.4
-  m_Height: 1.51
+  m_Radius: 0.42959422
+  m_Height: 1.6263844
   m_Direction: 1
-  m_Center: {x: 0, y: 0.8, z: 0}
+  m_Center: {x: 0, y: 0.77567714, z: 0.029594243}
 --- !u!135 &4425634005225875664
 SphereCollider:
   m_ObjectHideFlags: 0

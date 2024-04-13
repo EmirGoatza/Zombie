@@ -18,6 +18,10 @@ public class RessourcePlayer : MonoBehaviour
     public RayCastWeapon Revolver;
     public RayCastWeapon M1;
 
+    float time = 0;
+    public float cd_argent_passif = 5f;
+    public int argent_passif = 50;
+
 
     public void gagner_revolver(){
         RayCastWeapon newWp = Instantiate(Revolver);
@@ -71,6 +75,11 @@ public class RessourcePlayer : MonoBehaviour
         wp = GetComponent<ActiveWeapon>();
         //gagner_revolver();
     }
+
+    void gagner_argent_passif(){
+        gagner_argent(argent_passif);
+    }
+
     void Update(){
         if(vie <= 0){
             audioMort.Play();
@@ -78,6 +87,11 @@ public class RessourcePlayer : MonoBehaviour
         }
         if(vie > vie_max){
              Set_max_vie();
+        }
+        time += Time.deltaTime;
+        if(time >= cd_argent_passif){
+            time = 0;
+            gagner_argent_passif();
         }
     }
 }

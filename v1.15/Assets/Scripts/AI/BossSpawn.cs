@@ -11,7 +11,8 @@ public class BossSpawn : MonoBehaviour
     void Update()
     {
         if(wzs.wave == wzs.waveZombieNumber.Count-1){
-            boss.SetActive(true);
+            if(boss != null)
+                boss.SetActive(true);
         }
     }
 }
