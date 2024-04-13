@@ -25,7 +25,6 @@ public class Buff : MonoBehaviour
     }
 
     public void damage_player(){
-        Debug.Log("chacou chacou " + duree_buff);
         player.gagner_damage(duree_buff);
     }
 
@@ -42,24 +41,21 @@ public class Buff : MonoBehaviour
     }
 
     public void Interact(){
-        Debug.Log("interact");
         player.set_prix(prix);
-        if(player.argent >= prix){
-            if(buff == BuffType.Heal){
-                heal_player();
-            }
-            if(buff == BuffType.Damage){
-                damage_player();
-            }
-            if(buff == BuffType.Revolver){
-                revolver_player();
-            }
-            if(buff == BuffType.M1){
-                M1_player();
-            }
-            if(buff == BuffType.PM){
-                PM_player();
-            }
+        if(buff == BuffType.Heal){
+            heal_player();
+        }
+        if(buff == BuffType.Damage){
+            damage_player();
+        }
+        if(buff == BuffType.Revolver){
+            revolver_player();
+        }
+        if(buff == BuffType.M1){
+            M1_player();
+        }
+        if(buff == BuffType.PM){
+            PM_player();
         }
     }
 }

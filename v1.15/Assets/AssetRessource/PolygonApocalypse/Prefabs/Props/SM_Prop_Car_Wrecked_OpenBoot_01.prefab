@@ -11,9 +11,7 @@ GameObject:
   - component: {fileID: 4991977484697956}
   - component: {fileID: 33273477584820218}
   - component: {fileID: 23425166734527830}
-  - component: {fileID: 3171676297355807975}
-  - component: {fileID: 5861748215634511450}
-  - component: {fileID: 8603409583011852177}
+  - component: {fileID: -2724250128345615439}
   m_Layer: 0
   m_Name: SM_Prop_Car_Wrecked_OpenBoot_01
   m_TagString: Untagged
@@ -87,8 +85,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &3171676297355807975
-BoxCollider:
+--- !u!64 &-2724250128345615439
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -105,51 +103,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.1721294, y: 0.8190331, z: 5.161047}
-  m_Center: {x: -0.089773536, y: 0.37218878, z: -0.08324957}
---- !u!65 &5861748215634511450
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1127701705012346}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.1721294, y: 1.2517127, z: 1.7375733}
-  m_Center: {x: -0.08977354, y: 0.5885286, z: -0.5199965}
---- !u!65 &8603409583011852177
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1127701705012346}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.1721294, y: 1.6518297, z: 0.46794337}
-  m_Center: {x: -0.08977355, y: 0.7885871, z: -2.0101242}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: 4cec3590d1c69324abec2dbd3982a2a6, type: 3}
 --- !u!1 &1465862607380648
 GameObject:
   m_ObjectHideFlags: 0

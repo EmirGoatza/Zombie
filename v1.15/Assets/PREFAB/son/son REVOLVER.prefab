@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8824835274501738775}
   - component: {fileID: 505516628988883809}
+  - component: {fileID: -6839408537572987408}
   m_Layer: 0
   m_Name: son REVOLVER
   m_TagString: Untagged
@@ -128,3 +129,15 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &-6839408537572987408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2830313758042316357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04a3e23c306e8a74db679c0098e6d8d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

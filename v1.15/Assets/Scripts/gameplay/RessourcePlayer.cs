@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,6 +12,7 @@ public class RessourcePlayer : MonoBehaviour
     public AudioSource sonDebuff;
     public AudioSource sonMort;
     public AudioSource sonMoney;
+    public AudioSource sonEmpty;
     ActiveWeapon wp;
     
     public float vie;
@@ -37,21 +39,30 @@ public class RessourcePlayer : MonoBehaviour
         prix = p;
     }
     public void gagner_revolver(){
-        perdre_argent(prix);
-        RayCastWeapon newWp = Instantiate(Revolver);
-        wp.EquipWeapon(newWp);
+        if(wp.weapon.wt != RayCastWeapon.weaponType.Revolver){
+            if(perdre_argent(prix)){
+                RayCastWeapon newWp = Instantiate(Revolver);
+                wp.EquipWeapon(newWp);
+            }
+        }
     }
 
     public void gagner_M1(){
-        perdre_argent(prix);
-        RayCastWeapon newWp = Instantiate(M1);
-        wp.EquipWeapon(newWp);
+        if(wp.weapon.wt != RayCastWeapon.weaponType.M1){
+            if(perdre_argent(prix)){
+                RayCastWeapon newWp = Instantiate(M1);
+                wp.EquipWeapon(newWp);
+            }
+        }
     }
 
     public void gagner_PM(){
-        perdre_argent(prix);
-        RayCastWeapon newWp = Instantiate(PM);
-        wp.EquipWeapon(newWp);
+        if(wp.weapon.wt != RayCastWeapon.weaponType.PM){
+            if(perdre_argent(prix)){
+                RayCastWeapon newWp = Instantiate(PM);
+                wp.EquipWeapon(newWp);
+            }
+        }
     }
 
     public void gagner_argent(int n){
@@ -59,21 +70,25 @@ public class RessourcePlayer : MonoBehaviour
         score += n;
     }
 
-    public void perdre_argent(int n){
-        sonMoney.Play();
-        argent -= n;
+    public bool perdre_argent(int n){
+        if(argent >= n){
+            sonMoney.Play();
+            argent -= n;
+            return true;
+        }else{
+            sonEmpty.Play();
+            return false;
+        }
     }
 
-    
     public void perdre_vie(float degat){
         sonDegat.Play();
         vie -= degat;
     }
 
     public void gagner_vie(float v){
-        if(vie < vie_max){
+        if(vie < vie_max && perdre_argent(prix)){
             sonHeal.Play();
-            perdre_argent(prix);
             GameObject effect = Instantiate(HealEffect, transform.position, transform.rotation);
             effect.transform.SetParent(transform);
             Debug.Log(HealEffect);
@@ -86,9 +101,8 @@ public class RessourcePlayer : MonoBehaviour
     }
 
     public void gagner_damage(float duree_buff){
-        if(!isBuffed){
+        if(!isBuffed && perdre_argent(prix)){
             sonBuff.Play();
-            perdre_argent(prix);
             isBuffed = true;
             GameObject effect = Instantiate(BuffEffect, transform.position, transform.rotation);
             effect.transform.SetParent(transform);

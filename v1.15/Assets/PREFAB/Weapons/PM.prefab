@@ -133,6 +133,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a33bad026b31a2f418af99a7b29c5417, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  wt: 2
   damage: 20
   fireRate: 10
   bulletSpeed: 100

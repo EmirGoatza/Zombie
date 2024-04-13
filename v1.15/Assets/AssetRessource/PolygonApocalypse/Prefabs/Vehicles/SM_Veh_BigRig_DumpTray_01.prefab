@@ -94,8 +94,7 @@ GameObject:
   - component: {fileID: 4398050113746222}
   - component: {fileID: 33427761744393210}
   - component: {fileID: 23815217588363044}
-  - component: {fileID: 2815989584190913997}
-  - component: {fileID: 492289319389917593}
+  - component: {fileID: 5708754003872779936}
   m_Layer: 0
   m_Name: SM_Veh_BigRig_DumpTray_01
   m_TagString: Untagged
@@ -169,8 +168,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &2815989584190913997
-BoxCollider:
+--- !u!64 &5708754003872779936
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -187,27 +186,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 3.1237483, y: 0.32455254, z: 1.009256}
-  m_Center: {x: 0.0000009539959, y: 3.3748393, z: 0.30662125}
---- !u!65 &492289319389917593
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1677978150911532}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 3.123474, y: 2.3733974, z: 5.421502}
-  m_Center: {x: 0.0000009590738, y: 2.3504167, z: -2.558727}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: 447f26f959cf34642853a932120d7169, type: 3}

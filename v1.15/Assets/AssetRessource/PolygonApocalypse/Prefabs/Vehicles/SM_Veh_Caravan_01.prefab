@@ -177,8 +177,7 @@ GameObject:
   - component: {fileID: 4643779048382580}
   - component: {fileID: 33167755161930292}
   - component: {fileID: 23581318198268786}
-  - component: {fileID: 1260574609459482159}
-  - component: {fileID: 1630298275482822906}
+  - component: {fileID: 6379388386966445928}
   m_Layer: 0
   m_Name: SM_Veh_Caravan_01
   m_TagString: Untagged
@@ -257,8 +256,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &1260574609459482159
-BoxCollider:
+--- !u!64 &6379388386966445928
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -275,30 +274,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.9744952, y: 0.41786158, z: 1.8262645}
-  m_Center: {x: 0.08132128, y: 0.5030481, z: 3.1581078}
---- !u!65 &1630298275482822906
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1289125152715534}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.4280748, y: 2.7004757, z: 5.203271}
-  m_Center: {x: 0.00000035993403, y: 1.6443808, z: 0.13974464}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: 0345801db4e8604479aceed383f9a315, type: 3}
 --- !u!1 &1427198126500274
 GameObject:
   m_ObjectHideFlags: 0

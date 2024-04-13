@@ -160,11 +160,8 @@ public class FootIKS : MonoBehaviour
             footIKRotation = Quaternion.FromToRotation(Vector3.up, hit.normal) * targetPrediction.rotation;
             moved = true;
         }
-
-        Debug.Log("Moving : " + moved);
         
         if (moved && Time.time - lastActionTime >= delayDuration && target.position != restPrediction.position) {
-            Debug.Log("Je suis là");
             targetPrediction.position = restPrediction.position;
             footIKRotation = Quaternion.FromToRotation(Vector3.up, hit.normal) * targetPrediction.rotation;
             lastActionTime = Time.time;

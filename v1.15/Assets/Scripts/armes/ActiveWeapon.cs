@@ -21,13 +21,10 @@ public class ActiveWeapon : MonoBehaviour
     void Start()
     {
         anim = GetComponentInChildren<Animator>();
-        Debug.Log("caca = " + anim);
-        Debug.Log(anim);
         overrides = new AnimatorOverrideController(anim.runtimeAnimatorController);
         anim.runtimeAnimatorController = overrides;
         RayCastWeapon ExistingWeapon = GetComponentInChildren<RayCastWeapon>();
         if(ExistingWeapon){
-            Debug.Log("existing weapon");
             EquipWeapon(ExistingWeapon);
         }
     }
@@ -41,9 +38,9 @@ public class ActiveWeapon : MonoBehaviour
             if(Input.GetMouseButtonUp(0)){
                 weapon.StopFiring();
             }
-            if (Input.GetKeyDown(KeyCode.R) || (Input.GetKeyDown(KeyCode.Mouse0) && weapon.bulletsLeft == 0)){
+            if (Input.GetKeyDown(KeyCode.R)){
                 weapon.TryReload();
-            } 
+            }
         }else{
             handIk.weight = 0.0f;
             anim.SetLayerWeight(1, 0.0f);

@@ -11,12 +11,11 @@ public class PrixATH : MonoBehaviour
 
     void Update()
     {   
-        if(interact.aimingBuff){
+        if(interact.aimingBuff && interact.buffComponent != null){
             prix = interact.buffComponent.prix;
             prixText.text = prix + "$";
         }else{
             prixText.text = "";
         }
-
     }
 }

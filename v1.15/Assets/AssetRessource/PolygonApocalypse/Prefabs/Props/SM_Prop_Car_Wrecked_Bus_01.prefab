@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4878723573058038}
   - component: {fileID: 33812322034531280}
   - component: {fileID: 23258059270206270}
-  - component: {fileID: 842510463743463763}
+  - component: {fileID: -4698987341238039209}
   m_Layer: 0
   m_Name: SM_Prop_Car_Wrecked_Bus_01
   m_TagString: Untagged
@@ -86,8 +86,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &842510463743463763
-BoxCollider:
+--- !u!64 &-4698987341238039209
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -104,9 +104,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.8004448, y: 3.1269302, z: 11.373441}
-  m_Center: {x: 0.003915311, y: 1.4731064, z: 0.06409621}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: f370f5cc05c90b646a38d4fefa227203, type: 3}
 --- !u!1 &1874981837773994
 GameObject:
   m_ObjectHideFlags: 0

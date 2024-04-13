@@ -45,9 +45,10 @@ public class InteractControl : MonoBehaviour
         if (Physics.Raycast(rayOrigin, rayDirection, out hitinfo, interactionDistance, bufflayer)){
             GameObject touche = hitinfo.collider.gameObject;
             buffComponent = touche.GetComponent<Buff>();
-            aimingBuff = true;
-            if(buffComponent != null && Input.GetKeyDown(interactionKey)){
-                buffComponent.Interact();
+            if(buffComponent != null){
+                aimingBuff = true;
+                if(Input.GetKeyDown(interactionKey))
+                    buffComponent.Interact();
             }
         }else{
             aimingBuff = false;

@@ -94,8 +94,7 @@ GameObject:
   - component: {fileID: 4479329250478198}
   - component: {fileID: 33971733054419254}
   - component: {fileID: 23768930284100986}
-  - component: {fileID: 5631827634808502376}
-  - component: {fileID: 6364664133585515800}
+  - component: {fileID: 7009116342386930513}
   m_Layer: 0
   m_Name: SM_Prop_Car_Wrecked_01
   m_TagString: Untagged
@@ -169,8 +168,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &5631827634808502376
-BoxCollider:
+--- !u!64 &7009116342386930513
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -187,27 +186,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.172129, y: 0.8702051, z: 5.1610446}
-  m_Center: {x: -0.000002861023, y: 0.39777473, z: -0.0000038146973}
---- !u!65 &6364664133585515800
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1572569093490736}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.172129, y: 1.2682892, z: 1.8081623}
-  m_Center: {x: -0.0000028580778, y: 0.59681684, z: -0.41213983}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: 6e8213b80ee594b479f23070cb4c7e0f, type: 3}

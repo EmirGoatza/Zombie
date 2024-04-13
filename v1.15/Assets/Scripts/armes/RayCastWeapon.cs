@@ -14,6 +14,13 @@ public class RayCastWeapon : MonoBehaviour
         public TrailRenderer tracer;
     }
 
+    public weaponType wt;
+    public enum weaponType{
+        Revolver,
+        M1,
+        PM
+    }
+
     public int damage = 50;
     public float fireRate = 25.0f;
     public float bulletSpeed = 100.0f;
@@ -35,7 +42,7 @@ public class RayCastWeapon : MonoBehaviour
     public TrailRenderer tracerEffect;
     public AudioSource audioReload; 
     public new GameObject audio;
-    bool onCoolDown = false;
+    public bool onCoolDown = false;
     Ray ray;
     RaycastHit hitinfo;
 
@@ -120,12 +127,11 @@ public class RayCastWeapon : MonoBehaviour
         onCoolDown = false;
     }
     public void TryReload(){
-        if (bulletsLeft < magazineSize && !reloading && argent_player.argent >= cout_rechargement) Reload();
+        if (bulletsLeft < magazineSize && !reloading && argent_player.perdre_argent(cout_rechargement)) Reload();
     }
     
     private void Reload()
     {
-        argent_player.perdre_argent(cout_rechargement);
         reloading = true;
         audioReload.Play();
         Invoke("ReloadFinished", reloadTime);

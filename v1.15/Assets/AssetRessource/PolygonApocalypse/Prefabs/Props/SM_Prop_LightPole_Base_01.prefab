@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4021541561950962}
   - component: {fileID: 33851398287856448}
   - component: {fileID: 23077911631581490}
-  - component: {fileID: 7236808775638272876}
+  - component: {fileID: 589931887955293173}
   m_Layer: 0
   m_Name: SM_Prop_LightPole_Base_01
   m_TagString: Untagged
@@ -84,8 +84,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &7236808775638272876
-BoxCollider:
+--- !u!64 &589931887955293173
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -102,6 +102,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.34573498, y: 4.002732, z: 0.5592329}
-  m_Center: {x: -0.0000012220427, y: 2.001366, z: 0.10675365}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: 10283eaf136e7dc40b40bb5c9efb3e8d, type: 3}
