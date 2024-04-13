@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {   
-    public string sceneToLoad = "SampleScene";
+    public string sceneToLoad = "Game";
 
     public void Start ()
     {

@@ -131,7 +131,7 @@ public class RessourcePlayer : MonoBehaviour
     void Update(){
         if(vie <= 0){
             sonMort.Play();
-            SceneManager.LoadScene("MainMenu");
+            SceneManager.LoadScene("You lose");
         }
         if(vie > vie_max){
              Set_max_vie();
