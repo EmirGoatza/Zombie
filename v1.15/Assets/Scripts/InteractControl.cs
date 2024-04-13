@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Cinemachine;
 
-public class WeaponControl : MonoBehaviour
+public class InteractControl : MonoBehaviour
 {
     [Header("References")]
     public Animator anim;
@@ -15,6 +15,7 @@ public class WeaponControl : MonoBehaviour
 
     public float interactionDistance = 5f;
     public KeyCode interactionKey = KeyCode.F;
+    public LayerMask bufflayer;
 
 
     private void Start()
@@ -41,11 +42,11 @@ public class WeaponControl : MonoBehaviour
             Vector3 rayDirection = Camera.main.transform.forward;
             RaycastHit hitinfo;
             
-            if (Physics.Raycast(rayOrigin, rayDirection, out hitinfo, interactionDistance)){
+            if (Physics.Raycast(rayOrigin, rayDirection, out hitinfo, interactionDistance, bufflayer)){
                 GameObject touche = hitinfo.collider.gameObject;
-                 Debug.Log("raycast oui : " + touche.tag);
-                if(touche.tag == "buff"){
-                    touche.GetComponent<Buff>().Interact();
+                Buff buffComponent = touche.GetComponent<Buff>();
+                if(buffComponent != null){
+                    buffComponent.Interact();
                 }
             }
         }

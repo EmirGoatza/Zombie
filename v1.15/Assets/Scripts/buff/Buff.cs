@@ -11,10 +11,10 @@ public class Buff : MonoBehaviour
     public RessourcePlayer player;
 
     public BuffType buff;
-    
+
     public enum BuffType{
         Heal,
-        Speed,
+        Damage,
         Revolver,
         M1,
         PM
@@ -24,9 +24,9 @@ public class Buff : MonoBehaviour
         player.gagner_vie(buff_vie);
     }
 
-    public void speed_player(){
-        Debug.Log("speed player");
-        player.gagner_vitesse(duree_buff);
+    public void damage_player(){
+        Debug.Log("chacou chacou " + duree_buff);
+        player.gagner_damage(duree_buff);
     }
 
     public void revolver_player(){
@@ -43,13 +43,13 @@ public class Buff : MonoBehaviour
 
     public void Interact(){
         Debug.Log("interact");
+        player.set_prix(prix);
         if(player.argent >= prix){
-            player.perdre_argent(prix);
             if(buff == BuffType.Heal){
                 heal_player();
             }
-            if(buff == BuffType.Speed){
-                speed_player();
+            if(buff == BuffType.Damage){
+                damage_player();
             }
             if(buff == BuffType.Revolver){
                 revolver_player();

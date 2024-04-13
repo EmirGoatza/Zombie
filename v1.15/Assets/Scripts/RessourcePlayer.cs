@@ -4,10 +4,12 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class RessourcePlayer : MonoBehaviour
-{   public new AudioSource audio; 
-    public AudioSource audioMort;
-    private PlayerMovement player_mouvement;
-
+{   
+    public AudioSource sonDegat;
+    public AudioSource sonHeal;
+    public AudioSource sonBuff;
+    public AudioSource sonDebuff;
+    public AudioSource sonMort;
     ActiveWeapon wp;
     
     public float vie;
@@ -18,23 +20,35 @@ public class RessourcePlayer : MonoBehaviour
     public RayCastWeapon Revolver;
     public RayCastWeapon M1;
     public RayCastWeapon PM;
+    public GameObject HealEffect;
+    public GameObject BuffEffect;
+    public GameObject DebuffEffect;
+
+    public int prix = 100;
 
     float time = 0;
+    bool isBuffed = false;
     public float cd_argent_passif = 5f;
     public int argent_passif = 50;
 
 
+    public void set_prix(int p){
+        prix = p;
+    }
     public void gagner_revolver(){
+        perdre_argent(prix);
         RayCastWeapon newWp = Instantiate(Revolver);
         wp.EquipWeapon(newWp);
     }
 
     public void gagner_M1(){
+        perdre_argent(prix);
         RayCastWeapon newWp = Instantiate(M1);
         wp.EquipWeapon(newWp);
     }
 
     public void gagner_PM(){
+        perdre_argent(prix);
         RayCastWeapon newWp = Instantiate(PM);
         wp.EquipWeapon(newWp);
     }
@@ -50,35 +64,48 @@ public class RessourcePlayer : MonoBehaviour
 
     
     public void perdre_vie(float degat){
-
-        audio.Play();
-        Debug.Log("aie");
-
+        sonDegat.Play();
         vie -= degat;
     }
 
     public void gagner_vie(float v){
-        vie += v;
+        if(vie < vie_max){
+            sonHeal.Play();
+            perdre_argent(prix);
+            GameObject effect = Instantiate(HealEffect, transform.position, transform.rotation);
+            effect.transform.SetParent(transform);
+            Debug.Log(HealEffect);
+            vie += v;
+        }
     }
     
     public void Set_max_vie(){
         vie = vie_max;
     }
 
-    public void gagner_vitesse(float duree_buff){
-        player_mouvement.moveSpeed *= 2;
-        Invoke("reset_speed", duree_buff);
+    public void gagner_damage(float duree_buff){
+        if(!isBuffed){
+            sonBuff.Play();
+            perdre_argent(prix);
+            isBuffed = true;
+            GameObject effect = Instantiate(BuffEffect, transform.position, transform.rotation);
+            effect.transform.SetParent(transform);
+            wp.BuffDamage();
+            Invoke(nameof(reset_damage),duree_buff);
+        }
     }
 
-    private void reset_speed(){
-        player_mouvement.moveSpeed /= 2;
+    public void reset_damage(){
+        sonDebuff.Play();
+        isBuffed = false;
+        GameObject effect = Instantiate(DebuffEffect, transform.position, transform.rotation);
+        effect.transform.SetParent(transform);
+        wp.resetDamage();
     }
 
     void Start(){
         Set_max_vie();
-        player_mouvement = GetComponent<PlayerMovement>();
         wp = GetComponent<ActiveWeapon>();
-        //gagner_revolver();
     }
 
     void gagner_argent_passif(){
@@ -87,7 +114,7 @@ public class RessourcePlayer : MonoBehaviour
 
     void Update(){
         if(vie <= 0){
-            audioMort.Play();
+            sonMort.Play();
             SceneManager.LoadScene("MainMenu");
         }
         if(vie > vie_max){

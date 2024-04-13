@@ -151,7 +151,7 @@ MonoBehaviour:
   ZombieHitEffect: {fileID: 4793411183826004197}
   tracerEffect: {fileID: 9121805793635380050, guid: 1f142b5eedbe58140a6ffb24e6a57c0b, type: 3}
   audioReload: {fileID: 2205618593217576997}
-  audio: {fileID: 7518628632092971287, guid: 6db5fde7999debf48865bdcfa4877536, type: 3}
+  audio: {fileID: 8091959861450297950, guid: 2cef2081196ce9d429a173a4fc94e582, type: 3}
   cout_rechargement: 200
 --- !u!82 &2205618593217576997
 AudioSource:

@@ -16,6 +16,8 @@ public class ActiveWeapon : MonoBehaviour
     Animator anim;
     AnimatorOverrideController overrides;
     public GameObject RootAnimObj;
+
+    bool isBuffed = false;
     void Start()
     {
         anim = GetComponentInChildren<Animator>();
@@ -47,6 +49,15 @@ public class ActiveWeapon : MonoBehaviour
             anim.SetLayerWeight(1, 0.0f);
         }
         
+    }
+
+    public void BuffDamage(){
+            weapon.damage *= 2;
+    }
+
+    public void resetDamage(){
+        isBuffed = false;
+        weapon.damage = weapon.damage/2;
     }
 
     public void EquipWeapon(RayCastWeapon newWeapon){
