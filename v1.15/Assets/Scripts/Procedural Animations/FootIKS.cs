@@ -8,10 +8,6 @@ public class FootIKS : MonoBehaviour
     public Transform target;
     public Transform targetPrediction;
     public Transform restPrediction;
-    // public Transform forwardPrediction;
-    // public Transform backwardPrediction;    
-    // public Transform rightPrediction;
-    // public Transform leftPrediction;
     public Transform foot;
     public FootIKS[] otherFoot;
     float lerp;
@@ -28,7 +24,6 @@ public class FootIKS : MonoBehaviour
     public float distanceBetweenSteps = 0.3f;
     public float stepLength = 0.2f;
     float time;
-    // public bool gauche;
     private bool avance;
     private bool recule;
     private bool gauche;
@@ -82,6 +77,22 @@ public class FootIKS : MonoBehaviour
         // on met à jours les rotation des pieds
         Quaternion newRotation = targetPrediction.rotation;
 
+        if (PlayerMovement.isSprinting()){
+            characterSpeed = 80.0f;
+            this.speed = 4.2f;
+            distanceSteps = 0.65f;
+            this.stepLength = 0.98f;
+            this.stepHeight = 0.68f;
+        }
+
+        else {
+            characterSpeed = 35.0f;
+            this.speed = 2.5f;
+            distanceSteps = 0.3f;
+            this.stepLength = 0.65f;
+            this.stepHeight = 0.5f;
+        }
+
         // Prediction 
         RaycastHit hit;
         if(Physics.Raycast(targetPrediction.position + Vector3.up * 3, Vector3.down, out hit, 6, whatIsGround)){
@@ -90,26 +101,12 @@ public class FootIKS : MonoBehaviour
             footIKRotation = Quaternion.FromToRotation(Vector3.up, hit.normal) * targetPrediction.rotation;
         }
 
-        // if(Physics.Raycast(forwardPrediction.position + Vector3.up * 3, Vector3.down, out hit, 6, whatIsGround)){
-        //     Debug.DrawRay(forwardPrediction.position + Vector3.up * 3, Vector3.down * 6, Color.blue);
-        //     forwardPrediction.position = hit.point;
-        //     // footrota = Quaternion.LookRotation(forwardPrediction.forward, hit.normal);
-        // }
-
-        // if(Physics.Raycast(backwardPrediction.position + Vector3.up * 3, Vector3.down, out hit, 6, whatIsGround)){
-        //     Debug.DrawRay(backwardPrediction.position + Vector3.up * 3, Vector3.down * 6, Color.red);
-        //     backwardPrediction.position = hit.point;
-        //     // footrota = Quaternion.LookRotation(forwardPrediction.forward, hit.normal);
-        // }
-
         if(Physics.Raycast(restPrediction.position + Vector3.up * 3, Vector3.down, out hit, 6, whatIsGround)){
             Debug.DrawRay(restPrediction.position + Vector3.up * 3, Vector3.down * 6, Color.green);
             restPrediction.position = hit.point;
-            // footrota = Quaternion.LookRotation(forwardPrediction.forward, hit.normal);
         }
 
         if (Input.GetKey(KeyCode.W)){
-            // Debug.Log("Avance");
             avance = true;
             recule = false;
             moved = true;
@@ -117,7 +114,6 @@ public class FootIKS : MonoBehaviour
         } 
 
         else if (Input.GetKey(KeyCode.S)) {
-            // Debug.Log("Recule");
             avance = false;
             recule = true;
             moved = true;
@@ -129,23 +125,34 @@ public class FootIKS : MonoBehaviour
         }
 
         if (Input.GetKey(KeyCode.D)){
-            distanceBetweenSteps = 0.2f;
-            PlayerMovement.moveSpeed = characterSpeed / 2;
+            if (PlayerMovement.isSprinting() && !(Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S))){
+                Debug.Log("Ta gueule stp");
+                distanceBetweenSteps = 0.2f;
+                PlayerMovement.moveSpeed = characterSpeed / 2;
+            }
+            else {
+                distanceBetweenSteps = distanceSteps;
+                PlayerMovement.moveSpeed = characterSpeed;
+            }
             droit = true;
             gauche = false;
             moved = true;
             lastActionTime = Time.time;
-            // targetPrediction.position = rightPrediction.position;
         }
         
         else if (Input.GetKey(KeyCode.A)){
-            distanceBetweenSteps = 0.2f;
-            PlayerMovement.moveSpeed = characterSpeed / 2;
+            if (PlayerMovement.isSprinting() && !(Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.S))){
+                distanceBetweenSteps = 0.2f;
+                PlayerMovement.moveSpeed = characterSpeed / 2;
+            }
+            else {
+                distanceBetweenSteps = distanceSteps;
+                PlayerMovement.moveSpeed = characterSpeed;
+            }
             gauche = true;
             droit = false;
             moved = true;
             lastActionTime = Time.time;
-            // targetPrediction.position = leftPrediction.position;
         }
 
         else {
@@ -180,14 +187,20 @@ public class FootIKS : MonoBehaviour
             (reset && !IsOtherFootMoving() && lerp >= 1))
         {
             lerp = 0;
-            if (avance && droit) nextTargetPoint = targetPrediction.position + ((body.forward * (stepLength / 3)) + (body.right * (stepLength / 3)));
-            else if (avance && gauche) nextTargetPoint = targetPrediction.position + ((body.forward * (stepLength / 3)) + (body.right * (stepLength / 3) * -1));
-            else if (recule && droit) nextTargetPoint = targetPrediction.position + ((body.forward * (stepLength / 3) * -1) + (body.right * (stepLength / 3)));
-            else if (recule && gauche) nextTargetPoint = targetPrediction.position + ((body.forward * (stepLength / 3) * -1) + (body.right * (stepLength / 3) * -1));
+            float decalage,dec = stepLength;
+            decalage = stepLength/1.2f;
+
+            if (PlayerMovement.isSprinting())
+                dec = stepLength/2;
+
+            if (avance && droit) nextTargetPoint = targetPrediction.position + ((body.forward * decalage) + (body.right * decalage));
+            else if (avance && gauche) nextTargetPoint = targetPrediction.position + ((body.forward * decalage) + (body.right * decalage * -1));
+            else if (recule && droit) nextTargetPoint = targetPrediction.position + ((body.forward * decalage * -1) + (body.right * decalage));
+            else if (recule && gauche) nextTargetPoint = targetPrediction.position + ((body.forward * decalage * -1) + (body.right * decalage * -1));
             else if (avance) nextTargetPoint = targetPrediction.position + (body.forward * stepLength);
             else if (recule) nextTargetPoint = targetPrediction.position + (body.forward * stepLength * -1);
-            else if (droit) nextTargetPoint = targetPrediction.position + (body.right * (stepLength / 2));
-            else if (gauche) nextTargetPoint = targetPrediction.position + (body.right * (stepLength / 2) * -1);
+            else if (droit) nextTargetPoint = targetPrediction.position + (body.right * dec);
+            else if (gauche) nextTargetPoint = targetPrediction.position + (body.right * dec * -1);
             else nextTargetPoint = targetPrediction.position;
             currentRota = newRotation;
             reset = false;

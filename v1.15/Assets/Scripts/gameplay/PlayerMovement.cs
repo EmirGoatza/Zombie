@@ -14,6 +14,7 @@ public class PlayerMovement: MonoBehaviour
     [HideInInspector] public float sprintSpeed;
 
     public Transform orientation;
+    public KeyCode keySprint;
 
     float horizontalInput;
     float verticalInput;
@@ -66,5 +67,9 @@ public class PlayerMovement: MonoBehaviour
             Vector3 limitedVel = flatVel.normalized * moveSpeed;
             rb.velocity = new Vector3(limitedVel.x, rb.velocity.y, limitedVel.z);
         }
+    }
+
+    public bool isSprinting(){
+        return (Input.GetKey(keySprint));
     }
 }
