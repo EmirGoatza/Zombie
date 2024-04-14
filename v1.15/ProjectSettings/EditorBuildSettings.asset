@@ -11,4 +11,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Game.unity
     guid: 8759ec6d59eb34a40b27c9f5db3dc982
+  - enabled: 1
+    path: Assets/Scenes/You lose.unity
+    guid: 29ceb482b7e06de4ba233ff51e090412
+  - enabled: 1
+    path: Assets/Scenes/You win.unity
+    guid: 9432bd039b3d308459bbd55f93a129a5
   m_configObjects: {}

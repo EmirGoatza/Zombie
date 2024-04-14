@@ -131,6 +131,8 @@ public class RessourcePlayer : MonoBehaviour
     void Update(){
         if(vie <= 0){
             sonMort.Play();
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
             SceneManager.LoadScene("You lose");
         }
         if(vie > vie_max){

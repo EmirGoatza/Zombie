@@ -20,6 +20,8 @@ public class BossSpawn : MonoBehaviour
             }
         }
         if(a_spawn && boss ==null){
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
             SceneManager.LoadScene("You win");
         }
     }
