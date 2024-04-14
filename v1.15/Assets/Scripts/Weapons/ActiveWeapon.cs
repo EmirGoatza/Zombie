@@ -12,6 +12,7 @@ public class ActiveWeapon : MonoBehaviour
     public TimerChargement timer;
     public Transform wpLeftGrip;
     public Transform wpRightGrip;
+    public logo_arme logoArme;
     Animator anim;
     AnimatorOverrideController overrides;
     public GameObject RootAnimObj;
@@ -66,7 +67,7 @@ public class ActiveWeapon : MonoBehaviour
         weapon.transform.localPosition = new Vector3(0, 0, 0.5f);
         weapon.transform.localRotation = Quaternion.identity;
         anim.SetLayerWeight(1, 1.0f);
-
+        logoArme.ChangerImage(weapon.wt);
         Invoke(nameof(SetAnimationDelayed), 0.001f);
        
     }
