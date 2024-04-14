@@ -1476,8 +1476,8 @@ MonoBehaviour:
   maxRestDuration: 8
   wanderRange: 5
   wanderSpeed: 0.5
-  playerDetectionRange: 10
-  chaseRange: 15
+  playerDetectionRange: 50
+  chaseRange: 80
   chaseSpeed: 2
   attackRange: 2
   attackCoolDown: 2
