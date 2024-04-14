@@ -19,7 +19,7 @@ public class BossSpawn : MonoBehaviour
                 a_spawn=true;
             }
         }
-        if(a_spawn && boss ==null){
+        if(a_spawn && boss == null && wzs.wave > wzs.waveZombieNumber.Count-1){
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             SceneManager.LoadScene("You win");

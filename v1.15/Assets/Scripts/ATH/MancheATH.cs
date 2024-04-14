@@ -15,6 +15,8 @@ public class MancheATH : MonoBehaviour
     {
         mancheActu = waveManager.wave + 1;
         mancheMax = waveManager.waveZombieNumber.Count;
+        if(mancheActu > mancheMax)
+            mancheActu = mancheMax;
         mancheText.text = "MANCHE " + mancheActu + " / " + mancheMax;
     }
 }
