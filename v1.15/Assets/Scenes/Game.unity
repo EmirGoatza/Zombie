@@ -50109,6 +50109,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 2033537522729109182, guid: bda8198fce6a9874e8e8ebe4625dff72, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2629100999065349922, guid: bda8198fce6a9874e8e8ebe4625dff72, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
       value: 0
