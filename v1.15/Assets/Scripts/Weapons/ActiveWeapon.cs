@@ -1,13 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEditor.Animations;
+//using UnityEditor.Animations;
 using Unity.VisualScripting;
 
 public class ActiveWeapon : MonoBehaviour
 {
     public Transform crossHairTarget;
-    public UnityEngine.Animations.Rigging.Rig handIk;
     public Transform weaponParent;
     public RayCastWeapon weapon;
     public TimerChargement timer;
@@ -42,7 +41,6 @@ public class ActiveWeapon : MonoBehaviour
                 weapon.TryReload();
             }
         }else{
-            handIk.weight = 0.0f;
             anim.SetLayerWeight(1, 0.0f);
         }
         
@@ -67,7 +65,6 @@ public class ActiveWeapon : MonoBehaviour
         weapon.transform.parent = weaponParent;
         weapon.transform.localPosition = new Vector3(0, 0, 0.5f);
         weapon.transform.localRotation = Quaternion.identity;
-        handIk.weight = 1.0f;
         anim.SetLayerWeight(1, 1.0f);
 
         Invoke(nameof(SetAnimationDelayed), 0.001f);
@@ -78,7 +75,7 @@ public class ActiveWeapon : MonoBehaviour
         overrides["EMPTY"] = weapon.weaponAnimation;
     }
 
-    [ContextMenu("save wp pose")]
+    /*[ContextMenu("save wp pose")]
     void SaveWeaponPose(){
         GameObjectRecorder recorder = new GameObjectRecorder(RootAnimObj);
         recorder.BindComponentsOfType<Transform>(weaponParent.gameObject, false);
@@ -86,6 +83,6 @@ public class ActiveWeapon : MonoBehaviour
         recorder.BindComponentsOfType<Transform>(wpRightGrip.gameObject, false);
         recorder.TakeSnapshot(0.0f);
         recorder.SaveToClip(weapon.weaponAnimation);
-    }
+    }*/
 
 }

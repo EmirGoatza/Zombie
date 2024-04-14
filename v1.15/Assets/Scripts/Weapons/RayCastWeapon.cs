@@ -1,9 +1,5 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Security.Cryptography;
-using Unity.VisualScripting;
-using UnityEditor.ProjectWindowCallback;
 using UnityEngine;
 
 public class RayCastWeapon : MonoBehaviour
@@ -41,7 +37,7 @@ public class RayCastWeapon : MonoBehaviour
     public ParticleSystem ZombieHitEffect;
     public TrailRenderer tracerEffect;
     public AudioSource audioReload; 
-    public new GameObject audio;
+    public GameObject audio;
     public bool onCoolDown = false;
     Ray ray;
     RaycastHit hitinfo;
